@@ -85,7 +85,7 @@ GitHub Repo
 
 
 | HTTP Method | Idempotent by default? | Why |
-| :--- | :--- | :--- |
+| ---------------------------------------------------------------------------------------------------------------------------- |
 | **GET** | Yes | Reading data 10 times doesn't change it. |
 | **PUT** | Yes | Overwriting a user's email with `a@b.com` twice leaves it as `a@b.com`. |
 | **DELETE** | Yes | Deleting order `#42` twice still leaves order `#42` deleted (even if the 2nd call returns a `404` status). |
