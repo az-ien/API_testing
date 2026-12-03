@@ -57,11 +57,23 @@ GET is the HTTP method (action to retrieve data)
 
 
 In One Line
-Idempotent: repeating the same request results in the same state.
+Idempotent: Idempotency means making the exact same API request once or 100 times leaves the server in the exact same state. 
+It prevents accidental duplicates (like charging a credit card twice) when a client retries a timed-out request.
+
 
 POST → Create a new resource (server picks ID), not idempotent.
 
 PUT → Update/replace a resource at a known URL, idempotent.
+
+
+| HTTP Method | Idempotent by default? | Why |
+| ---------------------------------------------------------------------------------------------------------------------------- |
+| **GET** | Yes | Reading data 10 times doesn't change it. |
+| **PUT** | Yes | Overwriting a user's email with `a@b.com` twice leaves it as `a@b.com`. |
+| **DELETE** | Yes | Deleting order `#42` twice still leaves order `#42` deleted (even if the 2nd call returns a `404` status). |
+| **POST** | **No** | Creating a resource twice creates two separate records unless you add an `Idempotency-Key`. |
+| **PATCH** | **No** | Relative updates (e.g., `balance + 10`) change the state every time they run. |
+
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -84,11 +96,4 @@ GitHub Repo
 
 
 
-| HTTP Method | Idempotent by default? | Why |
-| ---------------------------------------------------------------------------------------------------------------------------- |
-| **GET** | Yes | Reading data 10 times doesn't change it. |
-| **PUT** | Yes | Overwriting a user's email with `a@b.com` twice leaves it as `a@b.com`. |
-| **DELETE** | Yes | Deleting order `#42` twice still leaves order `#42` deleted (even if the 2nd call returns a `404` status). |
-| **POST** | **No** | Creating a resource twice creates two separate records unless you add an `Idempotency-Key`. |
-| **PATCH** | **No** | Relative updates (e.g., `balance + 10`) change the state every time they run. |
 
